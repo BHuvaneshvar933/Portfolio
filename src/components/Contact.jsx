@@ -18,6 +18,7 @@ const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_REGEX = /^[+]?[\d\s()-]{7,20}$/;
 
 const Contact = () => {
   const mountedAtRef = useRef(Date.now());
@@ -26,9 +27,7 @@ const Contact = () => {
 
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
-    purpose: "SDE Intern / SDE-1 Role",
-    message: "",
+    contact: "",
     companyWebsite: "", // Honeypot trap field
   });
 
@@ -44,11 +43,9 @@ const Contact = () => {
     if (formData.name.trim().length < 2) {
       nextErrors.name = "Please enter your name (at least 2 characters).";
     }
-    if (!EMAIL_REGEX.test(formData.email.trim())) {
-      nextErrors.email = "Please enter a valid email address.";
-    }
-    if (formData.message.trim().length < 10) {
-      nextErrors.message = "Please include a message of at least 10 characters.";
+    const contactValue = formData.contact.trim();
+    if (!EMAIL_REGEX.test(contactValue) && !PHONE_REGEX.test(contactValue)) {
+      nextErrors.contact = "Please enter a valid email address or phone number.";
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -82,7 +79,7 @@ const Contact = () => {
     if (formData.companyWebsite.trim() !== "") {
       setStatus({
         type: "success",
-        text: "Thank you for reaching out.",
+        text: "Thanks! I'll reach out to you soon.",
         showMailtoFallback: false,
       });
       return;
@@ -103,7 +100,7 @@ const Contact = () => {
       const waitSec = Math.ceil((cooldownUntil - Date.now()) / 1000);
       setStatus({
         type: "error",
-        text: `Please wait ${waitSec}s before sending another message.`,
+        text: `Please wait ${waitSec}s before sending again.`,
         showMailtoFallback: false,
       });
       return;
@@ -112,7 +109,7 @@ const Contact = () => {
     if (!validate()) {
       setStatus({
         type: "error",
-        text: "Please fix the highlighted fields before sending.",
+        text: "Please fix the highlighted fields before submitting.",
         showMailtoFallback: false,
       });
       return;
@@ -135,10 +132,7 @@ const Contact = () => {
         EMAILJS_TEMPLATE_ID,
         {
           name: formData.name.trim(),
-          email: formData.email.trim(),
-          contact: formData.email.trim(),
-          purpose: formData.purpose,
-          message: formData.message.trim(),
+          contact: formData.contact.trim(),
         },
         EMAILJS_PUBLIC_KEY
       );
@@ -146,14 +140,12 @@ const Contact = () => {
       setCooldownUntil(Date.now() + 30000);
       setFormData({
         name: "",
-        email: "",
-        purpose: "SDE Intern / SDE-1 Role",
-        message: "",
+        contact: "",
         companyWebsite: "",
       });
       setStatus({
         type: "success",
-        text: "Message sent. I will get back to you soon.",
+        text: "Thanks! Your contact details were sent. I will get back to you soon.",
         showMailtoFallback: false,
       });
     } catch {
@@ -166,17 +158,19 @@ const Contact = () => {
   };
 
   const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `[${formData.purpose}] from ${formData.name || "Portfolio Visitor"}`
-  )}&body=${encodeURIComponent(formData.message)}`;
+    `Portfolio Inquiry from ${formData.name || "Visitor"}`
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name}\nContact: ${formData.contact}`
+  )}`;
 
   return (
     <section id="contact" className="py-20 md:py-28 px-4 sm:px-6 relative z-10">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-2xl mx-auto">
         <SectionHeader
           eyebrow="// Get in Touch"
           title="Contact"
           accentWord="Me"
-          subtitle="Open to SDE Intern and SDE-1 opportunities, backend engineering roles, and technical discussions."
+          subtitle="Leave your name and email or phone number, and I will get back to you soon."
         />
 
         <motion.div
@@ -184,7 +178,7 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="glass-card rounded-2xl p-6 sm:p-8 md:p-10 relative overflow-hidden"
+          className="glass-card glow-border rounded-2xl p-6 sm:p-8 md:p-10 relative overflow-hidden"
         >
           {/* Direct Email & Location Row */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-7 border-b border-white/10">
@@ -237,110 +231,56 @@ const Contact = () => {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
-                >
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? "name-error" : undefined}
-                  placeholder="Your name"
-                  className="w-full rounded-xl bg-[#07070d] border border-white/15 focus:border-purple-400 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:outline-none"
-                />
-                {errors.name && (
-                  <p id="name-error" className="mt-1.5 text-xs text-rose-400">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
-                >
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? "email-error" : undefined}
-                  placeholder="you@company.com"
-                  className="w-full rounded-xl bg-[#07070d] border border-white/15 focus:border-purple-400 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:outline-none"
-                />
-                {errors.email && (
-                  <p id="email-error" className="mt-1.5 text-xs text-rose-400">
-                    {errors.email}
-                  </p>
-                )}
-              </div>
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
+              >
+                Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                required
+                value={formData.name}
+                onChange={handleChange}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "name-error" : undefined}
+                placeholder="Your name"
+                className="w-full rounded-xl bg-[#07070d] border border-white/15 focus:border-purple-400 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:outline-none"
+              />
+              {errors.name && (
+                <p id="name-error" className="mt-1.5 text-xs text-rose-400">
+                  {errors.name}
+                </p>
+              )}
             </div>
 
             <div>
               <label
-                htmlFor="contact-purpose"
+                htmlFor="contact-info"
                 className="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2"
               >
-                Inquiry Type
+                Email or Phone
               </label>
-              <select
-                id="contact-purpose"
-                name="purpose"
-                value={formData.purpose}
-                onChange={handleChange}
-                className="w-full rounded-xl bg-[#07070d] border border-white/15 focus:border-purple-400 px-4 py-3 text-sm text-white transition-colors focus:outline-none"
-              >
-                <option value="SDE Intern / SDE-1 Role">SDE Intern / SDE-1 Role</option>
-                <option value="Backend / AI Collaboration">Backend / AI Collaboration</option>
-                <option value="General Inquiry">General Inquiry</option>
-              </select>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label
-                  htmlFor="contact-message"
-                  className="block font-mono text-xs uppercase tracking-wider text-slate-300"
-                >
-                  Message
-                </label>
-                <span className="font-mono text-[11px] text-slate-500">
-                  {formData.message.length}/1500
-                </span>
-              </div>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={4}
-                maxLength={1500}
+              <input
+                id="contact-info"
+                name="contact"
+                type="text"
+                autoComplete="email"
                 required
-                value={formData.message}
+                value={formData.contact}
                 onChange={handleChange}
-                aria-invalid={Boolean(errors.message)}
-                aria-describedby={errors.message ? "message-error" : undefined}
-                placeholder="Share role details, project context, or a quick note..."
-                className="w-full rounded-xl bg-[#07070d] border border-white/15 focus:border-purple-400 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:outline-none resize-y"
+                aria-invalid={Boolean(errors.contact)}
+                aria-describedby={errors.contact ? "contact-error" : undefined}
+                placeholder="you@company.com or +91-..."
+                className="w-full rounded-xl bg-[#07070d] border border-white/15 focus:border-purple-400 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:outline-none"
               />
-              {errors.message && (
-                <p id="message-error" className="mt-1.5 text-xs text-rose-400">
-                  {errors.message}
+              {errors.contact && (
+                <p id="contact-error" className="mt-1.5 text-xs text-rose-400">
+                  {errors.contact}
                 </p>
               )}
             </div>
@@ -380,10 +320,10 @@ const Contact = () => {
             <button
               type="submit"
               disabled={status.type === "submitting"}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 disabled:opacity-60 shadow-[0_0_24px_rgba(168,85,247,0.35)] transition-all"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 border border-purple-400/40 disabled:opacity-60 neon-pulse transition-all"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
-              {status.type === "submitting" ? "Sending..." : "Send Message"}
+              {status.type === "submitting" ? "Sending..." : "Send"}
             </button>
           </form>
 

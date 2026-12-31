@@ -39,7 +39,7 @@ const EducationCerts = () => {
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-xs px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/25 text-purple-200">
+                  <span className="font-mono text-xs px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/40 text-purple-200 shadow-[0_0_12px_rgba(168,85,247,0.25)]">
                     {item.period}
                   </span>
                 </div>

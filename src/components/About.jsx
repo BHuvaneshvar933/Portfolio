@@ -17,27 +17,24 @@ const About = () => {
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55 }}
-          className="glass-card glass-card-interactive rounded-2xl p-6 sm:p-10 relative overflow-hidden"
+          className="glass-card glass-card-interactive glow-border rounded-2xl p-6 sm:p-10 relative overflow-hidden"
         >
           <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
-            Final-year B.E. Computer Science student at{" "}
-            <span className="text-white font-semibold">
-              Cambridge Institute of Technology, Bengaluru
-            </span>{" "}
-            (graduating May 2027, CGPA 9.04). I build backend systems and full-stack
-            applications across{" "}
-            <span className="text-purple-300 font-medium">
-              Node.js, TypeScript, Spring Boot, and Python
-            </span>
-            —spanning multi-tenant REST APIs, distributed BullMQ/Redis job queues,
-            real-time WebSocket rooms, and RAG pipelines backed by vector databases.
+            I&apos;m a final-year Computer Science student at Cambridge Institute of
+            Technology, Bengaluru, graduating in May 2027 with a CGPA of 9.01. I&apos;m
+            drawn to backend engineering, the part of software that has to keep
+            working when things go wrong, and I&apos;m especially interested in how AI
+            fits into it: working with LLM APIs, retrieval, and the infrastructure
+            around them.
           </p>
 
           <p className="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Seeking <span className="text-slate-200 font-medium">SDE Intern</span>{" "}
-            and <span className="text-slate-200 font-medium">SDE-1</span> roles
-            where I can work on backend services, data pipelines, and production AI
-            integrations.
+            I like understanding why a system behaves the way it does, and I
+            don&apos;t call something done until I&apos;ve checked that it&apos;s right. I
+            also contribute to open source, because reading and getting feedback on
+            other people&apos;s code makes me a better engineer. I&apos;m looking for
+            backend and full-stack internships, with the goal of growing into a
+            backend engineer who builds reliable, AI-powered products.
           </p>
 
           <dl className="mt-8 pt-7 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

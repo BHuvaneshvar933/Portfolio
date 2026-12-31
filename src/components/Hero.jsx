@@ -55,10 +55,13 @@ const Hero = ({ onOpenResume }) => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-xs font-mono text-purple-200 mb-7"
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-600/20 border border-purple-400/55 text-xs sm:text-sm font-mono font-medium text-purple-100 neon-pulse mb-7"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-          <span>{PROFILE.availability}</span>
+          <span
+            className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse"
+            aria-hidden="true"
+          />
+          <span className="neon-text-glow">{PROFILE.availability}</span>
         </motion.div>
 
         <motion.h1
@@ -100,7 +103,7 @@ const Hero = ({ onOpenResume }) => {
           <button
             type="button"
             onClick={onOpenResume}
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 shadow-[0_0_24px_rgba(168,85,247,0.4)] hover:shadow-[0_0_32px_rgba(168,85,247,0.6)] transition-all"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 border border-purple-400/40 neon-pulse transition-all"
           >
             <FileText className="w-4 h-4" aria-hidden="true" />
             View Resume

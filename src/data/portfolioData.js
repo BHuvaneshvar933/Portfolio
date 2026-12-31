@@ -1,6 +1,14 @@
 import projectforgeImg from "../assets/projectforge.png";
 import nexusImg from "../assets/nexus.png";
 import capsuleImg from "../assets/capsule.png";
+import voxImg from "../assets/vox.png";
+import eventImg from "../assets/event.png";
+import recipesauceImg from "../assets/recipesauce.webp";
+import gymImg from "../assets/gym.png";
+import homePageImg from "../assets/home_page.webp";
+import vrealityImg from "../assets/vreality.webp";
+import xoImg from "../assets/xo.jpeg";
+import coffeeImg from "../assets/coffee.png";
 
 export const PROFILE = {
   name: "C Bhuvaneshvar Reddy",
@@ -14,7 +22,7 @@ export const PROFILE = {
   resumePath: "/C_Bhuvaneshvar_Reddy.pdf",
   availability: "Open to SDE Intern & SDE-1 Roles",
   graduation: "May 2027",
-  cgpa: "9.04",
+  cgpa: "9.01",
   university: "Cambridge Institute of Technology, Bengaluru",
 };
 
@@ -31,15 +39,18 @@ export const NAV_ITEMS = [
 export const ABOUT_FACTS = [
   { label: "Degree", value: "B.E. Computer Science" },
   { label: "Institution", value: "Cambridge Institute of Technology" },
-  { label: "Graduating", value: "May 2027 · CGPA 9.04" },
+  { label: "Graduating", value: "May 2027 · CGPA 9.01" },
   { label: "Target Roles", value: "SDE Intern / SDE-1" },
 ];
+
+export const PROJECT_CATEGORIES = ["All", "Web", "App"];
 
 export const PROJECTS = [
   {
     id: "projectforge",
     title: "ProjectForge",
     subtitle: "Real-Time Collaboration Platform · Team Project",
+    category: "Web",
     liveDomain: "project-forge-inky.vercel.app",
     image: projectforgeImg,
     problem:
@@ -54,6 +65,7 @@ export const PROJECTS = [
     id: "nexusflow",
     title: "NexusFlow",
     subtitle: "Self-Hosted Workflow Automation Engine",
+    category: "Web",
     liveDomain: "nexus-flow-psi.vercel.app",
     image: nexusImg,
     problem:
@@ -68,6 +80,7 @@ export const PROJECTS = [
     id: "capsule",
     title: "Capsule",
     subtitle: "Offline-First AI Productivity PWA",
+    category: "Web",
     liveDomain: "capsulehq.tech",
     image: capsuleImg,
     problem:
@@ -77,6 +90,109 @@ export const PROJECTS = [
     tags: ["React", "Vite", "Tailwind CSS", "Spring Boot", "MongoDB", "ChromaDB", "Groq"],
     githubUrl: "https://github.com/BHuvaneshvar933/Capsule",
     liveUrl: "https://capsulehq.tech/",
+  },
+  {
+    id: "voxbridge",
+    title: "VoxBridge",
+    subtitle: "Distributed AI Video Translation & Subtitle Platform",
+    category: "Web",
+    liveDomain: "github.com/BHuvaneshvar933/VoxLine",
+    image: voxImg,
+    problem:
+      "Video localization pipelines require decoupling heavy FFmpeg media extraction, AI transcription/translation, and subtitle rendering without dropping jobs or re-running transcription on edits.",
+    decision:
+      "Engineered a 6-stage Kafka (KRaft) pipeline in Spring Boot with the Transactional Outbox pattern, idempotent consumers, a deterministic Java SubtitleEngine (.srt/.vtt), streaming S3/OCI storage, and live SSE progress.",
+    tags: ["Java 17", "Spring Boot", "Kafka", "PostgreSQL", "FFmpeg", "Groq", "React"],
+    githubUrl: "https://github.com/BHuvaneshvar933/VoxLine",
+  },
+  {
+    id: "event-management",
+    title: "Event Management System",
+    subtitle: "Event Registration & QR Check-in",
+    category: "Web",
+    liveDomain: "event-management-dusky.vercel.app",
+    image: eventImg,
+    summary:
+      "Complete event registration platform with QR check-in and admin analytics.",
+    tags: ["React", "Tailwind CSS", "MongoDB"],
+    githubUrl: "https://github.com/BHuvaneshvar933/Event-Management",
+    liveUrl: "https://event-management-dusky.vercel.app",
+  },
+  {
+    id: "recipe-sauce",
+    title: "RecipeSauce",
+    subtitle: "Dynamic Recipe Search Engine",
+    category: "Web",
+    liveDomain: "recipe-sauce.vercel.app",
+    image: recipesauceImg,
+    summary:
+      "Dynamic recipe search engine fetching culinary instructions via REST API.",
+    tags: ["React", "REST API", "Tailwind CSS"],
+    githubUrl: "https://github.com/BHuvaneshvar933/RecipeSauce",
+    liveUrl: "https://recipe-sauce.vercel.app",
+  },
+  {
+    id: "ecommerce-website",
+    title: "E-commerce Hub",
+    subtitle: "Full-Stack Store Platform",
+    category: "Web",
+    liveDomain: "gymstore3.vercel.app",
+    image: gymImg,
+    summary:
+      "Storefront platform with cart logic and product catalog management.",
+    tags: ["React", "Node.js", "MongoDB"],
+    githubUrl: "https://github.com/BHuvaneshvar933/gymstore3",
+    liveUrl: "https://gymstore3.vercel.app/",
+  },
+  {
+    id: "photography-portfolio",
+    title: "Creative Portfolio",
+    subtitle: "Visual Showcase Site",
+    category: "Web",
+    liveDomain: "photography-portfolio-ebon-seven.vercel.app",
+    image: homePageImg,
+    summary:
+      "Minimalist showcase built for high-resolution visual storytelling.",
+    tags: ["HTML", "JavaScript", "GSAP"],
+    githubUrl: "https://github.com/BHuvaneshvar933/Photography_portfolio",
+    liveUrl: "https://photography-portfolio-ebon-seven.vercel.app",
+  },
+  {
+    id: "vr-landing-page",
+    title: "VR Product Showcase",
+    subtitle: "Interactive Product Landing Page",
+    category: "Web",
+    liveDomain: "v-reality-azure.vercel.app",
+    image: vrealityImg,
+    summary:
+      "Interactive landing page highlighting virtual reality hardware.",
+    tags: ["React", "Framer Motion"],
+    githubUrl: "https://github.com/BHuvaneshvar933/vreality",
+    liveUrl: "https://v-reality-azure.vercel.app",
+  },
+  {
+    id: "tic-tac-toe-android",
+    title: "Tic-Tac-Toe Native",
+    subtitle: "Native Android App",
+    category: "App",
+    liveDomain: "github.com/BHuvaneshvar933/tic-tac-toe-kotlin",
+    image: xoImg,
+    summary:
+      "Classic strategy game built natively for Android with Kotlin.",
+    tags: ["Kotlin", "Android SDK", "XML"],
+    githubUrl: "https://github.com/BHuvaneshvar933/tic-tac-toe-kotlin",
+  },
+  {
+    id: "coffee-shop-app",
+    title: "Coffee Shop Experience",
+    subtitle: "Android Ordering App",
+    category: "App",
+    liveDomain: "github.com/BHuvaneshvar933/coffee_shop_app_kotlin",
+    image: coffeeImg,
+    summary:
+      "Food ordering mobile app with Firebase integration and cart logic.",
+    tags: ["Kotlin", "Firebase", "Jetpack"],
+    githubUrl: "https://github.com/BHuvaneshvar933/coffee_shop_app_kotlin",
   },
 ];
 
@@ -148,7 +264,7 @@ export const EDUCATION = [
     institution: "Cambridge Institute of Technology",
     location: "Bengaluru, Karnataka",
     period: "2023 – 2027 (Graduating May 2027)",
-    score: "CGPA: 9.04",
+    score: "CGPA: 9.01",
     highlight: "CIT Merit Award: 9.2/10 (1st Sem) and 9.7/10 (2nd Sem)",
   },
   {
