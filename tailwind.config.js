@@ -4,22 +4,19 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: "class",
   theme: {
     extend: {
-      keyframes: {
-        'neon-glow': {
-          '0%': {
-            filter: 'drop-shadow(0 0 2px currentColor) drop-shadow(0 0 4px currentColor)',
-          },
-          '100%': {
-            filter: 'drop-shadow(0 0 6px currentColor) drop-shadow(0 0 10px currentColor)',
-          },
-        },
+      fontFamily: {
+        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        display: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
-      animation: {
-        'neon-glow': 'neon-glow 1.5s ease-in-out infinite alternate',
+      colors: {
+        obsidian: "#06060b",
+        surface: "#0d0d16",
       },
     },
   },
   plugins: [],
-}
+};
